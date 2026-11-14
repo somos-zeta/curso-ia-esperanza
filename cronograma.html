@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cronograma · IA aplicada a la optimización de procesos en pymes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --zp:#7030a0; --zpl:#9b59d0; --accent:#c084f5;
+  --bg:#f6f3fa; --card:#ffffff; --ink:#1f1630; --muted:#5d5470; --line:#e2d8ee;
+  --enc:#7030a0; --act:#2f7d5b; --ent:#b4541a; --off:#8a8496;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:17px}
+body.cover-open{overflow:hidden}
+
+/* ── Portada con constelaciones ── */
+#cover{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;text-align:center;
+  background:radial-gradient(ellipse at 30% 20%,#3b1460 0%,#1c0b30 45%,#0b0614 100%);color:#fff;transition:opacity .8s ease,visibility .8s}
+#cover.hidden{opacity:0;visibility:hidden}
+#constellation{position:absolute;inset:0;width:100%;height:100%}
+.cover-in{position:relative;z-index:2;padding:24px;max-width:860px}
+.cover-eyebrow{font-family:'Barlow Condensed',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-size:15px;font-weight:600}
+.cover-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.02;margin:14px 0 16px}
+.cover-title span{color:var(--accent)}
+.cover-sub{color:#d9c8ee;font-size:clamp(1rem,2vw,1.2rem);max-width:640px;margin:0 auto 30px}
+.cover-btn{font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:600;letter-spacing:.05em;color:#fff;cursor:pointer;
+  background:linear-gradient(135deg,var(--zp),var(--zpl));border:0;border-radius:40px;padding:14px 34px;box-shadow:0 8px 30px rgba(112,48,160,.45);transition:transform .2s,box-shadow .2s}
+.cover-btn:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(155,89,208,.55)}
+
+/* ── Encabezado ── */
+header.top{background:linear-gradient(135deg,#1c0b30 0%,#3b1460 55%,#7030a0 100%);color:#fff;padding:44px 20px 38px}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+header.top .eyebrow{font-family:'Barlow Condensed',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-size:14px;font-weight:600}
+header.top h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(2rem,4.6vw,3rem);line-height:1.05;margin:8px 0 10px}
+header.top p{color:#e3d6f3;max-width:700px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;padding:5px 12px;border-radius:20px;background:rgba(255,255,255,.12);color:#fff}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.d-enc{background:var(--accent)} .d-act{background:#5fd39d} .d-ent{background:#ffad6b} .d-off{background:#bbb4c6}
+
+/* ── Aviso ── */
+.aviso{background:#fff;border-left:5px solid var(--zp);border-radius:10px;padding:16px 20px;margin:28px 0 8px;box-shadow:0 2px 12px rgba(60,20,90,.06)}
+.aviso strong{color:var(--zp)}
+
+/* ── Módulos y semanas ── */
+.modulo{margin:36px 0 10px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.modulo h2{font-family:'Barlow Condensed',sans-serif;font-size:1.7rem;color:var(--zp);line-height:1.1}
+.modulo span{color:var(--muted);font-size:15px}
+.semana{position:relative;padding-left:30px;margin-bottom:6px}
+.semana::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:2px;background:var(--line)}
+.item{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 12px;
+  box-shadow:0 2px 10px rgba(60,20,90,.05);opacity:0;transform:translateY(12px);animation:entra .55s ease forwards;transition:transform .2s,box-shadow .2s}
+.item:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(60,20,90,.12)}
+.item::before{content:"";position:absolute;left:-27px;top:20px;width:14px;height:14px;border-radius:50%;border:3px solid var(--bg);background:var(--c)}
+.item.enc{--c:var(--enc);border-left:5px solid var(--enc)}
+.item.act{--c:var(--act);border-left:5px solid var(--act)}
+.item.ent{--c:var(--ent);border-left:5px solid var(--ent)}
+.item.off{--c:var(--off);border-left:5px solid var(--off);background:#f1eef5}
+.item.hoy{outline:3px solid var(--accent);outline-offset:2px}
+.fecha{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tag{font-size:12.5px;padding:2px 9px;border-radius:12px;color:#fff;background:var(--c);letter-spacing:.05em}
+.prox{font-size:12.5px;padding:2px 9px;border-radius:12px;background:var(--accent);color:#1c0b30;display:none}
+.item.hoy .prox{display:inline-block}
+.item h3{font-size:1.15rem;margin:4px 0 4px;line-height:1.3}
+.item p{color:var(--muted);font-size:16px}
+.item ul{margin:6px 0 0 18px;color:var(--muted);font-size:16px}
+.item .entregable{display:inline-block;margin-top:8px;font-weight:700;font-size:14.5px;color:var(--ent);background:#fdf0e6;border-radius:8px;padding:3px 10px}
+@keyframes entra{to{opacity:1;transform:none}}
+
+/* ── Pie ── */
+footer{margin-top:48px;background:linear-gradient(135deg,#1c0b30,#3b1460);color:#d9c8ee;padding:30px 20px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between}
+footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
+footer a:hover{border-color:#fff}
+footer .marca{font-family:'Barlow Condensed',sans-serif;font-size:20px;color:#fff;font-weight:700}
+
+@media (max-width:600px){
+  body{font-size:16px}
+  .semana{padding-left:24px}
+  .item{padding:12px 14px}
+  .item::before{left:-21px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .item{opacity:1;transform:none}
+}
+@media print{
+  #cover{display:none} body.cover-open{overflow:visible}
+  .item{opacity:1;transform:none;animation:none;box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body class="cover-open">
+
+<div id="cover">
+  <canvas id="constellation"></canvas>
+  <div class="cover-in">
+    <div class="cover-eyebrow">Curso · Municipalidad de Esperanza</div>
+    <div class="cover-title">Cronograma<br><span>hasta el cierre</span></div>
+    <div class="cover-sub">Encuentros, actividades y entregas del 16 de noviembre al 21 de diciembre de 2026.</div>
+    <button class="cover-btn" onclick="cerrarPortada()">Comenzar la experiencia</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">IA aplicada a la optimización de procesos en pymes</div>
+    <h1>Cronograma del 16/11 al 21/12</h1>
+    <p>Los encuentros son los lunes de 17 a 20 h en la Incubadora de Empresas IDEAR. Las actividades se hacen a tu ritmo, con su guía, y se entregan en la tarea del aula de Classroom hasta el domingo indicado.</p>
+    <div class="chips">
+      <span class="chip"><span class="dot d-enc"></span>Encuentro presencial</span>
+      <span class="chip"><span class="dot d-act"></span>Actividad a tu ritmo</span>
+      <span class="chip"><span class="dot d-ent"></span>Fecha de entrega</span>
+      <span class="chip"><span class="dot d-off"></span>Sin encuentro</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="aviso">
+    <strong>Cambio de fechas.</strong> El lunes 9 de noviembre fue feriado y no hubo clase. Por eso la <strong>Actividad 3</strong> se entrega hasta el <strong>domingo 15 de noviembre</strong>, el <strong>Encuentro 4</strong> pasa al <strong>lunes 16</strong> y el <strong>Módulo 3</strong> se da en un solo encuentro, el <strong>lunes 30 de noviembre</strong>.
+  </div>
+
+  <!-- ══ MÓDULO 2 ══ -->
+  <div class="modulo"><h2>Módulo 2 · Productividad, automatización y agentes</h2><span>cierra con el Entregable 2</span></div>
+  <div class="semana">
+    <div class="item ent" data-fecha="2026-11-15">
+      <div class="fecha">Domingo 15 de noviembre <span class="tag">Entrega</span><span class="prox">Lo próximo</span></div>
+      <h3>Actividad 3 · Mapeo de un proceso y ficha de la solución</h3>
+      <p>El diagrama del proceso, los cuellos de botella y la ficha del asistente que vas a construir.</p>
+    </div>
+    <div class="item enc" data-fecha="2026-11-16">
+      <div class="fecha">Lunes 16 de noviembre · 17 a 20 h <span class="tag">Encuentro 4</span><span class="prox">Lo próximo</span></div>
+      <h3>Espacios de trabajo y documentos a partir de la voz</h3>
+      <ul>
+        <li>La IA trabajando sobre una carpeta con los documentos del Taller Aguaribay.</li>
+        <li>De una reunión grabada a la minuta, la propuesta y la lista de tareas.</li>
+        <li>Cómo seguir en otra herramienta cuando se acaba el crédito.</li>
+      </ul>
+    </div>
+    <div class="item act" data-fecha="2026-11-16" data-fin="2026-11-29">
+      <div class="fecha">Del 16 al 29 de noviembre <span class="tag">Actividad 4</span><span class="prox">En curso</span></div>
+      <h3>De la ficha a un asistente que funciona</h3>
+      <p>Convertís la ficha de la Actividad 3 en una habilidad o en un pedido largo, la probás con casos difíciles y la documentás. Son dos semanas porque el 23 es feriado.</p>
+      <span class="entregable">Entregable 2 · asistente funcional</span>
+    </div>
+    <div class="item off" data-fecha="2026-11-23">
+      <div class="fecha">Lunes 23 de noviembre <span class="tag">Feriado</span></div>
+      <h3>No hay encuentro</h3>
+    </div>
+    <div class="item ent" data-fecha="2026-11-29">
+      <div class="fecha">Domingo 29 de noviembre <span class="tag">Entrega</span><span class="prox">Lo próximo</span></div>
+      <h3>Actividad 4 · Entregable 2</h3>
+      <p>La habilidad funcional o el pedido largo validado, con sus pruebas.</p>
+    </div>
+  </div>
+
+  <!-- ══ MÓDULO 3 ══ -->
+  <div class="modulo"><h2>Módulo 3 · Análisis de datos e investigación</h2><span>cierra con el Entregable 3</span></div>
+  <div class="semana">
+    <div class="item enc" data-fecha="2026-11-30">
+      <div class="fecha">Lunes 30 de noviembre · 17 a 20 h <span class="tag">Encuentro 5</span><span class="prox">Lo próximo</span></div>
+      <h3>Preparar y analizar datos con IA</h3>
+      <ul>
+        <li>Anonimizar una base en tu planilla, antes de abrir la IA.</li>
+        <li>Limpiarla con IA sin perder el control de los totales.</li>
+        <li>Preguntarle a la base y proyectar con supuestos a la vista.</li>
+      </ul>
+    </div>
+    <div class="item act" data-fecha="2026-11-30" data-fin="2026-12-06">
+      <div class="fecha">Del 30 de noviembre al 6 de diciembre <span class="tag">Actividad 5</span><span class="prox">En curso</span></div>
+      <h3>Una base histórica curada</h3>
+      <p>Elegís una base de tu trabajo, la anonimizás, la limpiás con IA y escribís tres preguntas para responder. Si no podés usar datos propios, trabajás con los del taller.</p>
+    </div>
+    <div class="item ent" data-fecha="2026-12-06">
+      <div class="fecha">Domingo 6 de diciembre <span class="tag">Entrega</span><span class="prox">Lo próximo</span></div>
+      <h3>Actividad 5</h3>
+      <p>La base curada, el registro de cambios y tus tres preguntas.</p>
+    </div>
+    <div class="item off" data-fecha="2026-12-07">
+      <div class="fecha">Lunes 7 de diciembre <span class="tag">Sin encuentro</span></div>
+      <h3>No hay encuentro: abren las Actividades 6 y 7</h3>
+    </div>
+    <div class="item act" data-fecha="2026-12-07" data-fin="2026-12-13">
+      <div class="fecha">Del 7 al 13 de diciembre <span class="tag">Actividad 6</span><span class="prox">En curso</span></div>
+      <h3>El informe ejecutivo, de tus datos a una decisión</h3>
+      <p>Arranca con una práctica guiada, porque no hay encuentro: investigar con Deep Research, armar un tablero de indicadores y pedir el borrador. Después escribís tu informe de tres páginas.</p>
+      <span class="entregable">Entregable 3 · informe ejecutivo</span>
+    </div>
+  </div>
+
+  <!-- ══ MÓDULO 4 ══ -->
+  <div class="modulo"><h2>Módulo 4 · Vibe coding y prototipado</h2><span>cierra con el Entregable 4</span></div>
+  <div class="semana">
+    <div class="item act" data-fecha="2026-12-07" data-fin="2026-12-13">
+      <div class="fecha">Del 7 al 13 de diciembre <span class="tag">Actividad 7</span><span class="prox">En curso</span></div>
+      <h3>Qué querés construir, antes de tocar la herramienta</h3>
+      <p>El árbol de requerimientos y el pedido maestro de tu aplicación, y las cuentas en Lovable y Google AI Studio. Es corta: conviene hacerla después de entregar la Actividad 6.</p>
+    </div>
+    <div class="item ent" data-fecha="2026-12-13">
+      <div class="fecha">Domingo 13 de diciembre <span class="tag">Entrega</span><span class="prox">Lo próximo</span></div>
+      <h3>Actividad 6 · Entregable 3, y Actividad 7</h3>
+      <p>El informe de tres páginas, y el árbol de requerimientos con el pedido maestro.</p>
+    </div>
+    <div class="item enc" data-fecha="2026-12-14">
+      <div class="fecha">Lunes 14 de diciembre · 17 a 20 h <span class="tag">Encuentro 6</span><span class="prox">Lo próximo</span></div>
+      <h3>Tu primer prototipo, en vivo</h3>
+      <p>Qué es el vibe coding y cómo se trabaja con créditos limitados. Primer prototipo con Google AI Studio y Lovable, a partir del pedido maestro de la Actividad 7.</p>
+    </div>
+    <div class="item act" data-fecha="2026-12-14" data-fin="2026-12-20">
+      <div class="fecha">Del 14 al 20 de diciembre <span class="tag">Actividad 8</span><span class="prox">En curso</span></div>
+      <h3>Iterar y publicar tu aplicación</h3>
+      <p>Mejorás el prototipo de a pocos pedidos por día y lo publicás con su enlace.</p>
+      <span class="entregable">Entregable 4 · aplicación publicada</span>
+    </div>
+    <div class="item ent" data-fecha="2026-12-20">
+      <div class="fecha">Domingo 20 de diciembre <span class="tag">Entrega</span><span class="prox">Lo próximo</span></div>
+      <h3>Actividad 8 · Entregable 4</h3>
+      <p>El enlace de la aplicación publicada.</p>
+    </div>
+    <div class="item enc" data-fecha="2026-12-21">
+      <div class="fecha">Lunes 21 de diciembre · 17 a 20 h <span class="tag">Encuentro 7</span><span class="prox">Lo próximo</span></div>
+      <h3>Demostración y cierre del curso</h3>
+      <p>Corregir y mejorar la aplicación, mostrar lo construido y cerrar el curso con la acreditación.</p>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="marca">Somos Zeta · Digital Advice</span>
+    <span><a href="mailto:formacion@somos-zeta.com">formacion@somos-zeta.com</a> · <a href="https://www.somos-zeta.com" target="_blank" rel="noopener">www.somos-zeta.com</a> · <a href="https://www.instagram.com/somoszeta_da/" target="_blank" rel="noopener">@somoszeta_da</a></span>
+    <span><a href="https://www.linkedin.com/company/somos-zeta-da/" target="_blank" rel="noopener">LinkedIn de Somos Zeta</a> · <a href="https://www.linkedin.com/in/lzequin/" target="_blank" rel="noopener">LinkedIn de Leo Zequín</a> · 2026</span>
+  </div>
+</footer>
+
+<script>
+var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function cerrarPortada(){
+  document.getElementById('cover').classList.add('hidden');
+  document.body.classList.remove('cover-open');
+}
+document.addEventListener('keydown', function(e){
+  if (document.body.classList.contains('cover-open') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); cerrarPortada(); }
+});
+
+/* Entrada escalonada de las tarjetas */
+document.querySelectorAll('.item').forEach(function(el, i){ el.style.animationDelay = (0.06 * i) + 's'; });
+
+/* Marca lo que está en curso y lo próximo según la fecha de hoy */
+(function(){
+  var hoy = new Date(); hoy.setHours(0,0,0,0);
+  var items = Array.prototype.slice.call(document.querySelectorAll('.item:not(.off)'));
+  var marcado = null;
+  items.forEach(function(el){
+    var ini = new Date(el.dataset.fecha + 'T00:00:00');
+    var fin = el.dataset.fin ? new Date(el.dataset.fin + 'T00:00:00') : null;
+    if (fin && ini <= hoy && hoy <= fin) el.classList.add('hoy');
+  });
+  for (var i = 0; i < items.length; i++){
+    var el = items[i];
+    if (el.dataset.fin) continue;
+    var f = new Date(el.dataset.fecha + 'T00:00:00');
+    if (f >= hoy){ el.classList.add('hoy'); marcado = el; break; }
+  }
+})();
+
+/* Constelaciones de la portada */
+(function(){
+  var c = document.getElementById('constellation'); if (!c || !c.getContext) return;
+  var ctx = c.getContext('2d'), W, H, stars = [], mouse = {x:-999, y:-999};
+  function size(){ W = c.width = window.innerWidth; H = c.height = window.innerHeight; }
+  function init(){
+    size(); stars = [];
+    var n = Math.min(140, Math.floor(W * H / 11000));
+    for (var i = 0; i < n; i++) stars.push({x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.3, vy:(Math.random()-.5)*.3, r:Math.random()*1.6+.4, p:Math.random()*Math.PI*2});
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for (var i = 0; i < stars.length; i++){
+      var s = stars[i];
+      if (!reducedMotion){ s.x += s.vx; s.y += s.vy; s.p += .03; }
+      if (s.x < 0 || s.x > W) s.vx *= -1;
+      if (s.y < 0 || s.y > H) s.vy *= -1;
+      var dm = Math.hypot(s.x - mouse.x, s.y - mouse.y);
+      if (dm < 120 && !reducedMotion){ s.x += (s.x - mouse.x) / dm * .6; s.y += (s.y - mouse.y) / dm * .6; }
+      var a = .5 + .5 * Math.sin(s.p);
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(220,190,255,' + (.35 + .65*a) + ')'; ctx.fill();
+      for (var j = i + 1; j < stars.length; j++){
+        var t = stars[j], d = Math.hypot(s.x - t.x, s.y - t.y);
+        if (d < 120){ ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(t.x, t.y);
+          ctx.strokeStyle = 'rgba(192,132,245,' + (.28 * (1 - d/120)) + ')'; ctx.lineWidth = .7; ctx.stroke(); }
+      }
+    }
+    if (!document.getElementById('cover').classList.contains('hidden')) requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize', init);
+  window.addEventListener('mousemove', function(e){ mouse.x = e.clientX; mouse.y = e.clientY; });
+  init(); draw();
+})();
+</script>
+</body>
+</html>
