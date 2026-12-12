@@ -3139,6 +3139,27 @@ html.modo-proyeccion .asset-credit { color:#51405e; background:rgba(247,244,251,
 html.modo-proyeccion .e7z-pasos li::before { background: var(--zp); color: #fff; }
 html.modo-proyeccion .e7z-card-dest { background: var(--zpp); border-color: var(--zb); }
 html.modo-proyeccion .e7z-card-dest .card-title { color: var(--zp); }
+/* ══ Letra de sala: las tarjetas con poco texto lo llevan más grande, para que se
+   lea desde el fondo. Va al final para pisar los tamaños de la capa común. ══ */
+@media (min-width: 1101px) {
+  .slide.sala-grande .card-grid.cols-3 .card-title { font-size: clamp(1.6rem, 2.15vw, 2.6rem); line-height: 1.14; }
+  .slide.sala-grande .card-grid.cols-3 .card-text { font-size: clamp(1.3rem, 1.72vw, 2.05rem); line-height: 1.38; }
+  .slide.sala-grande .e7x-muse .card-title { font-size: clamp(1.55rem, 2.1vw, 2.5rem); }
+  .slide.sala-grande .e7x-muse .card-text { font-size: clamp(1.3rem, 1.72vw, 2.05rem); line-height: 1.38; }
+  .slide.sala-grande .e7x-muse { max-height: min(38vh, 400px); }
+  .slide.sala-grande .e7x-avisos .card-text { font-size: clamp(1.18rem, 1.5vw, 1.8rem); }
+  .slide.sala-grande .e7x-reglas .card-title { font-size: clamp(1.5rem, 2vw, 2.4rem); }
+  .slide.sala-grande .e7x-reglas .card-text { font-size: clamp(1.25rem, 1.6vw, 1.9rem); }
+  .slide.sala-grande .e7z-mods .card-text { font-size: clamp(1.25rem, 1.6vw, 1.9rem); }
+  .slide .e7x-ag-n { font-size: clamp(1.6rem, 2.25vw, 2.7rem); }
+  .slide .e7x-ag-d { font-size: clamp(1.22rem, 1.55vw, 1.85rem); line-height: 1.34; }
+  .slide .e7x-hito-d { font-size: clamp(1.1rem, 1.36vw, 1.6rem); }
+  .slide .e7x-fila { font-size: clamp(1.25rem, 1.62vw, 1.9rem); padding-top: clamp(12px, 2vh, 22px); padding-bottom: clamp(12px, 2vh, 22px); }
+  .slide .e7x-fila.is-h { font-size: clamp(1rem, 1.1vw, 1.25rem); padding-top: 0; padding-bottom: 0; }
+  .slide .e7x-preg { padding-top: clamp(16px, 2.6vh, 30px); padding-bottom: clamp(16px, 2.6vh, 30px); }
+  .slide .e7x-preg-q, .slide .e7x-res { font-size: clamp(1.3rem, 1.72vw, 2.05rem); }
+  .slide .e7x-pb { font-size: clamp(1.15rem, 1.4vw, 1.6rem); }
+}
 
 /* ══════════ MODO CLARO · tecla L ══════════ */
 /* ══════════════════════════════════════════════════════════════════
@@ -4297,7 +4318,7 @@ html.modo-proyeccion .pr.vpr[style*="background:#0"] .pr-cap { color: rgba(255,2
 <div class="slide dark-alt top-start sala-grande">
   <div class="slide-inner">
     <div class="eyebrow reveal">Cierre del curso · lo que recorrimos</div>
-    <div class="slide-title reveal e7-t">Cuatro módulos, <span class="highlight">cuatro entregables</span>.</div>
+    <div class="slide-title reveal e7-t">Tres entregables, <span class="highlight">y uno opcional</span>.</div>
 
     <div class="card-grid cols-4 e7z-mods">
       <div class="card reveal">
@@ -4313,29 +4334,29 @@ html.modo-proyeccion .pr.vpr[style*="background:#0"] .pr-cap { color: rgba(255,2
         <div class="card-text">Datos e investigación: un <b>informe ejecutivo</b> con tres conclusiones.</div>
       </div>
       <div class="card reveal e7z-card-dest">
-        <div class="card-title">Módulo 4</div>
-        <div class="card-text">Prototipado: <b>tu herramienta publicada</b>, a partir de la Actividad 7.</div>
+        <div class="card-title">Módulo 4 · opcional</div>
+        <div class="card-text">Prototipado: <b>tu propia herramienta</b>, si querés seguir.</div>
       </div>
     </div>
 
-    <div class="fx-strip reveal">Todas las guías y presentaciones <strong>quedan en el aula</strong> para que las vuelvas a usar.</div>
+    <div class="fx-strip reveal">El curso cierra con el <strong>informe ejecutivo</strong>: Actividades 5 y 6, hasta el <strong>jueves 31 de diciembre</strong>.</div>
   </div>
 </div>
 
 <!-- ══ E7-Z02 — CÓMO SIGUE EL MÓDULO 4 ══ -->
 <div class="slide dark top-start sala-grande">
   <div class="slide-inner">
-    <div class="eyebrow reveal">Lo que sigue · Módulo 4 · Actividad 8</div>
-    <div class="slide-title reveal e7-t">Tu herramienta, <span class="highlight">a tu ritmo</span>.</div>
+    <div class="eyebrow reveal">Módulo 4 · opcional · Actividades 7 y 8</div>
+    <div class="slide-title reveal e7-t">Si querés seguir: <span class="highlight">tu propia herramienta</span>.</div>
 
     <ol class="e7z-pasos reveal">
-      <li><span><b>Partí del pedido maestro</b> que escribiste en la Actividad 7.</span></li>
+      <li><span><b>Escribí qué necesitás</b> y armá el pedido maestro, con la guía de la Actividad 7.</span></li>
       <li><span><b>Armá el primer prototipo</b> en Google AI Studio, siguiendo la guía de la Actividad 8.</span></li>
       <li><span><b>Mejoralo de a pocos pedidos</b> y probalo con casos difíciles.</span></li>
       <li><span><b>Publicalo</b> y entregá el enlace en la tarea del aula.</span></li>
     </ol>
 
-    <div class="fx-strip reveal">La fecha de entrega <strong>es la que figura en la tarea de Classroom</strong>. Las consultas, en los comentarios de la tarea.</div>
+    <div class="fx-strip reveal"><strong>No hace falta para cerrar el curso.</strong> Si querés una devolución, entregala hasta el 31 de diciembre.</div>
   </div>
 </div>
 
@@ -4580,14 +4601,14 @@ const speakerNotes = [
   {
     "num": "09",
     "block": "Cierre",
-    "key": "Cuatro módulos y cuatro entregables.",
-    "tip": "19:35. Pedir a dos o tres personas que digan cuál entregable les sirvió más para su trabajo."
+    "key": "Tres entregables y un módulo opcional. El curso cierra con el informe ejecutivo.",
+    "tip": "19:35. Pedir a dos o tres personas que digan cuál entregable les sirvió más para su trabajo. Recordar que las Actividades 5 y 6 se entregan hasta el 31/12."
   },
   {
     "num": "09",
     "block": "Cierre",
-    "key": "La Actividad 8 sigue a su ritmo, con la guía.",
-    "tip": "Decir en voz alta la fecha de entrega que quede en Classroom y cómo se consulta."
+    "key": "El Módulo 4 es opcional: Actividades 7 y 8, a su ritmo.",
+    "tip": "Aclarar que no hace falta para cerrar el curso. Quien quiera devolución, entrega hasta el 31/12."
   },
   {
     "num": "09",
